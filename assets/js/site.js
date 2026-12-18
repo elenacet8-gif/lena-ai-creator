@@ -135,7 +135,7 @@
 
   /* ---------- Портфолио ---------- */
   var works = (Array.isArray(window.LENA_WORKS) ? window.LENA_WORKS : []).filter(function (w) {
-    return w && w.title && (w.image || w.audio);
+    return w && w.title && (w.image || w.audio || w.video);
   });
   var worksGrid = doc.getElementById('worksGrid');
   var worksToolbar = doc.getElementById('worksToolbar');
@@ -157,16 +157,27 @@
         if (cat !== 'Все' && (w.category || 'Работы') !== cat) return;
 
         var isAudio = !!w.audio;
-        var card = doc.createElement(isAudio ? 'div' : 'a');
-        card.className = 'work' + (isAudio ? ' work--audio' : '');
-        if (!isAudio) {
+        var isVideo = !!w.video;
+        var card = doc.createElement(isAudio || isVideo ? 'div' : 'a');
+        card.className = 'work' + (isAudio ? ' work--audio' : '') + (isVideo ? ' work--video' : '');
+        if (!isAudio && !isVideo) {
           card.href = w.link || w.image;
           if (w.link) { card.target = '_blank'; card.rel = 'noopener'; }
         }
 
         var media = doc.createElement('div');
         media.className = 'work-media';
-        if (isAudio) {
+        if (isVideo) {
+          var vid = doc.createElement('video');
+          vid.className = 'work-video';
+          vid.controls = true;
+          vid.playsInline = true;
+          vid.preload = 'none';
+          vid.src = w.video;
+          if (w.poster) vid.poster = w.poster;
+          if (w.alt) vid.setAttribute('aria-label', w.alt);
+          media.appendChild(vid);
+        } else if (isAudio) {
           media.setAttribute('aria-hidden', 'true');
           var ico = doc.createElement('span');
           ico.className = 'work-ico';

@@ -89,4 +89,12 @@ window.LENA_WORKS = [
     alt: 'Песня «Аист летит»',
     note: '0:44'
   },
+  {
+    title: 'Короткое видео',
+    category: 'Видео',
+    video: 'assets/video/01-video.mp4',
+    poster: 'assets/img/works/video-01-poster.jpg',
+    alt: 'Вертикальный видеоролик LENA AI CREATOR, 30 секунд',
+    note: '0:30 · вертикальный формат'
+  },
 ];
