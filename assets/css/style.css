@@ -212,20 +212,73 @@ ul,ol{padding:0;list-style:none}
 .svc:hover h3{color:var(--gold-hi)}
 .svc p{position:relative;z-index:1;color:var(--muted);font-size:14.5px;line-height:1.6}
 
-/* ---------- Стоимость ---------- */
-.prices{border-top:1px solid var(--line)}
-.price-row{
-  display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:24px;align-items:baseline;
-  padding:26px 0;border-bottom:1px solid var(--line);
+
+/* ---------- Баннер с прайсом (в разделе «Что я создаю») ---------- */
+.price-banner{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,48px);align-items:center;
+  margin-top:24px;padding:clamp(22px,3vw,34px) clamp(20px,3.4vw,40px);
+  border:1px solid var(--line);border-radius:8px;
+  background:linear-gradient(120deg,rgba(217,173,98,.12),rgba(217,173,98,.02) 55%,#0c0a08);
+  transition:border-color .3s var(--ease),transform .3s var(--ease),box-shadow .3s var(--ease);
 }
-.price-name{font:500 24px/1.25 var(--display);color:var(--ink)}
-.price-val{display:flex;flex-direction:column;gap:6px;text-align:right;color:var(--gold-hi);font:500 24px/1.25 var(--display)}
-.price-val b{font:inherit;font-weight:500}
+.price-banner:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.price-banner-body{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.price-banner-title{font:500 clamp(26px,3.2vw,40px)/1.1 var(--display);color:var(--ink)}
+.price-banner-text{max-width:46ch;color:var(--muted);font-size:15px;line-height:1.6}
+.price-banner-cta{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;
+  color:var(--gold-hi);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+}
+.price-banner-cta svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.price-banner:hover .price-banner-cta svg{transform:translate(2px,-2px)}
+.price-banner-art{display:block;flex:0 0 auto;width:clamp(120px,16vw,190px)}
+.price-banner-art img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line-strong);box-shadow:0 14px 36px rgba(0,0,0,.55);background:#0c0a08}
+
+/* ---------- Стоимость ---------- */
+.prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.price-card{
+  display:flex;flex-direction:column;
+  padding:28px 30px 24px;border:1px solid var(--line);border-radius:8px;
+  background:linear-gradient(160deg,#16130f,#0c0a08);
+}
+.price-cat{display:flex;align-items:center;gap:14px;margin-bottom:18px;font:500 25px/1.2 var(--display);color:var(--ink)}
+.price-ico{
+  flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;
+  border:1px solid var(--line-strong);color:var(--gold-hi);
+  background:radial-gradient(circle at 50% 38%,rgba(217,173,98,.16),transparent 72%);
+}
+.price-ico svg{width:22px;height:22px}
+.price-items{display:grid}
+.price-items li{display:flex;align-items:baseline;align-items:last baseline;gap:8px;padding:6px 0;font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
+.pl-name{min-width:0}
+.pl-dots{flex:1 1 16px;min-width:12px;margin:0 2px;border-bottom:1px dotted rgba(217,173,98,.32);transform:translateY(-2px)}
+.pl-val{flex:0 0 auto;font:500 17px/1.2 var(--display);color:var(--gold-hi);white-space:nowrap;font-variant-numeric:tabular-nums}
+.price-extra{
+  margin-top:14px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;
+  background:rgba(217,173,98,.06);font-size:12.5px;line-height:1.5;color:var(--muted);
+}
+.price-extra b{font-weight:600;color:var(--gold-hi)}
+.price-card--terms{background:linear-gradient(160deg,rgba(217,173,98,.12),rgba(217,173,98,.02) 55%,#0c0a08);border-color:var(--line-strong)}
+.price-terms{display:grid;gap:11px}
+.price-terms li{position:relative;padding-left:26px;font-size:14.5px;line-height:1.45;color:var(--ink-soft)}
+.price-terms li::before{
+  content:'';position:absolute;left:2px;top:.42em;width:12px;height:6px;
+  border-left:1.5px solid var(--gold);border-bottom:1.5px solid var(--gold);
+  transform:rotate(-45deg);
+}
 .price-note{
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center;
   margin-top:28px;color:var(--muted);font-size:14px;
 }
+.price-note > span:first-child{flex:1 1 440px}
+.price-note-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
 .price-note .btn{margin:0}
+.price-more{
+  padding-bottom:4px;border-bottom:1px solid rgba(217,173,98,.4);
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--gold);
+  transition:color .25s,border-color .25s;
+}
+.price-more:hover{color:var(--gold-hi);border-color:var(--gold-hi)}
 
 /* ---------- Портфолио ---------- */
 .works-toolbar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
@@ -450,6 +503,11 @@ body.lightbox-open{overflow:hidden}
   opacity:0;visibility:hidden;transition:opacity .28s var(--ease),visibility .28s;
 }
 .lightbox.is-open{opacity:1;visibility:visible}
+.lightbox.lightbox--doc{display:block;overflow:auto;-webkit-overflow-scrolling:touch;padding:clamp(56px,7vh,80px) clamp(12px,4vw,64px)}
+.lightbox--doc .lightbox-figure{align-items:flex-start;width:100%;max-width:100%;max-height:none}
+.lightbox--doc .lightbox-img{width:min(1024px,100%);max-width:none;max-height:none;margin-inline:auto;cursor:zoom-in}
+.lightbox--doc .lightbox-figure.is-zoomed .lightbox-img{width:min(2048px,200vw);cursor:zoom-out}
+.lightbox--doc .lightbox-cap{width:100%}
 .lightbox-figure{display:flex;flex-direction:column;align-items:center;gap:14px;max-width:100%;max-height:100%;margin:0}
 .lightbox-img{
   max-width:min(1100px,100%);max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);
@@ -504,6 +562,9 @@ body.lightbox-open{overflow:hidden}
   .about-grid{grid-template-columns:1fr}
   .about-facts{border-left:0;border-top:1px solid var(--line);padding:26px 0 0;grid-template-columns:repeat(3,1fr)}
 }
+@media (max-width:780px){
+  .prices{grid-template-columns:1fr}
+}
 @media (max-width:960px){
   .main-nav{
     position:fixed;inset:0;z-index:70;
@@ -528,16 +589,22 @@ body.lightbox-open{overflow:hidden}
   .works{grid-template-columns:repeat(2,1fr)}
   .contacts-grid{grid-template-columns:1fr}
   .reviews{grid-template-columns:1fr}
+  .price-banner-art{width:clamp(104px,22vw,150px)}
 }
 @media (max-width:680px){
+  .price-banner{grid-template-columns:1fr;gap:20px}
+  .price-banner-art{width:min(62vw,200px);margin-inline:auto}
   :root{--header-h:64px}
   .section{padding:68px 0}
   .hero{padding-bottom:68px}
   .services{grid-template-columns:1fr}
   .svc{min-height:0;padding:26px 22px 28px}
   .svc-num{margin-bottom:14px}
-  .price-row{grid-template-columns:1fr;gap:8px}
-  .price-val{text-align:left}
+  .price-card{padding:24px 22px 20px}
+  .price-cat{font-size:22px;gap:12px}
+  .price-ico{width:40px;height:40px}
+  .price-items li,.price-terms li{font-size:14px}
+  .pl-val{font-size:16px}
   .works{grid-template-columns:1fr}
   .steps{grid-template-columns:1fr}
   .step{border-right:0;border-bottom:1px solid var(--line);padding:24px 0 26px}

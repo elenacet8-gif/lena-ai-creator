@@ -195,6 +195,10 @@
     lbPrev.addEventListener('click', function () { lbStep(-1); });
     lbNext.addEventListener('click', function () { lbStep(1); });
     lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+    lbImg.addEventListener('click', function () {
+      if (!lightbox.classList.contains('lightbox--doc')) return;
+      lbImg.parentNode.classList.toggle('is-zoomed');
+    });
 
     var touchX = null;
     lightbox.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
@@ -210,6 +214,7 @@
     var w = lbList[lbIndex];
     if (!w) return;
     lbImg.src = w.image;
+    lbImg.parentNode.classList.remove('is-zoomed');
     lbImg.alt = w.alt || w.title;
     lbCap.textContent = '';
     var b = doc.createElement('strong');
@@ -221,6 +226,7 @@
       lbCap.appendChild(sm);
     }
     lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+    lightbox.classList.toggle('lightbox--doc', !!w.doc);
     var many = lbList.length > 1;
     lbPrev.hidden = !many;
     lbNext.hidden = !many;
@@ -257,6 +263,7 @@
     void lightbox.offsetWidth;
     lightbox.classList.add('is-open');
     body.classList.add('lightbox-open');
+    lightbox.scrollTop = 0;
     doc.addEventListener('keydown', onLbKey);
     // фокус — после того как лайтбокс станет видимым (иначе visibility:hidden не даёт сфокусировать)
     window.setTimeout(function () { if (lightbox && !lightbox.hidden) lbClose.focus(); }, 40);
@@ -270,6 +277,22 @@
     var t = lightbox;
     window.setTimeout(function () { if (!t.classList.contains('is-open')) t.hidden = true; }, 280);
     if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
+  }
+
+  /* ---------- Баннер с прайсом в разделе «Что я создаю» ---------- */
+  var priceBanner = doc.getElementById('priceBanner');
+  if (priceBanner) {
+    priceBanner.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      e.preventDefault();
+      openLightbox([{
+        image: priceBanner.getAttribute('href'),
+        alt: 'Прайс LENA AI CREATOR: фото, видео, музыка и подарки',
+        title: 'Прайс',
+        note: 'Фото \u00b7 видео \u00b7 музыка \u00b7 подарки',
+        doc: true
+      }], 0);
+    });
   }
 
   /* ---------- Портфолио ---------- */
