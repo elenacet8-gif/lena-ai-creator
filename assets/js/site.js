@@ -168,7 +168,17 @@
         img.alt = w.alt || w.title;
         img.loading = 'lazy';
         img.decoding = 'async';
-        media.appendChild(img);
+        if (w.imageWebp) {
+          var picture = doc.createElement('picture');
+          var source = doc.createElement('source');
+          source.type = 'image/webp';
+          source.srcset = w.imageWebp;
+          picture.appendChild(source);
+          picture.appendChild(img);
+          media.appendChild(picture);
+        } else {
+          media.appendChild(img);
+        }
 
         var cap = doc.createElement('div');
         cap.className = 'work-caption';
