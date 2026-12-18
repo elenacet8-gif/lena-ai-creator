@@ -31,6 +31,34 @@
   var doc = document;
   var body = doc.body;
 
+  /* ---------- Первый экран: появление заголовка по буквам ---------- */
+  (function splitHeroTitle() {
+    var title = doc.getElementById('hero-title');
+    if (!title) return;
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    title.setAttribute('aria-label', title.textContent.replace(/\s+/g, ' ').trim());
+    var i = 0;
+    [].forEach.call(title.children, function (line) {
+      var words = line.textContent.trim().split(/\s+/);
+      line.textContent = '';
+      line.setAttribute('aria-hidden', 'true');
+      words.forEach(function (word, wi) {
+        if (wi) line.appendChild(doc.createTextNode(' '));
+        var w = doc.createElement('span');
+        w.className = 'tw';
+        word.split('').forEach(function (ch) {
+          var l = doc.createElement('span');
+          l.className = 'tl';
+          l.style.setProperty('--i', i++);
+          l.textContent = ch;
+          w.appendChild(l);
+        });
+        line.appendChild(w);
+      });
+    });
+    title.classList.add('is-split');
+  })();
+
   /* ---------- Шапка: фон при прокрутке ---------- */
   var header = doc.getElementById('siteHeader');
   function onScroll() {
@@ -133,6 +161,117 @@
     contactList.hidden = false;
   }
 
+  /* ---------- Лайтбокс для фото ---------- */
+  var lightbox = null, lbImg, lbCap, lbCount, lbPrev, lbNext, lbClose;
+  var lbList = [], lbIndex = 0, lbLastFocus = null;
+
+  function ensureLightbox() {
+    if (lightbox) return;
+    lightbox = doc.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.hidden = true;
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Просмотр фотографии');
+    lightbox.innerHTML =
+      '<button type="button" class="lightbox-btn lightbox-close" aria-label="Закрыть"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
+      '<button type="button" class="lightbox-btn lightbox-prev" aria-label="Предыдущее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
+      '<figure class="lightbox-figure">' +
+        '<img class="lightbox-img" alt="">' +
+        '<figcaption class="lightbox-cap"></figcaption>' +
+      '</figure>' +
+      '<button type="button" class="lightbox-btn lightbox-next" aria-label="Следующее фото"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>' +
+      '<span class="lightbox-count" aria-live="polite"></span>';
+    doc.body.appendChild(lightbox);
+
+    lbImg = lightbox.querySelector('.lightbox-img');
+    lbCap = lightbox.querySelector('.lightbox-cap');
+    lbCount = lightbox.querySelector('.lightbox-count');
+    lbPrev = lightbox.querySelector('.lightbox-prev');
+    lbNext = lightbox.querySelector('.lightbox-next');
+    lbClose = lightbox.querySelector('.lightbox-close');
+
+    lbClose.addEventListener('click', closeLightbox);
+    lbPrev.addEventListener('click', function () { lbStep(-1); });
+    lbNext.addEventListener('click', function () { lbStep(1); });
+    lightbox.addEventListener('click', function (e) { if (e.target === lightbox) closeLightbox(); });
+
+    var touchX = null;
+    lightbox.addEventListener('touchstart', function (e) { touchX = e.touches[0].clientX; }, { passive: true });
+    lightbox.addEventListener('touchend', function (e) {
+      if (touchX === null) return;
+      var dx = e.changedTouches[0].clientX - touchX;
+      touchX = null;
+      if (Math.abs(dx) > 48) lbStep(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+
+  function lbShow() {
+    var w = lbList[lbIndex];
+    if (!w) return;
+    lbImg.src = w.image;
+    lbImg.alt = w.alt || w.title;
+    lbCap.textContent = '';
+    var b = doc.createElement('strong');
+    b.textContent = w.title;
+    lbCap.appendChild(b);
+    if (w.note) {
+      var sm = doc.createElement('small');
+      sm.textContent = w.note;
+      lbCap.appendChild(sm);
+    }
+    lbCount.textContent = (lbIndex + 1) + ' / ' + lbList.length;
+    var many = lbList.length > 1;
+    lbPrev.hidden = !many;
+    lbNext.hidden = !many;
+  }
+
+  function lbStep(dir) {
+    if (!lbList.length) return;
+    lbIndex = (lbIndex + dir + lbList.length) % lbList.length;
+    lbShow();
+  }
+
+  function onLbKey(e) {
+    if (!lightbox || lightbox.hidden) return;
+    if (e.key === 'Escape') closeLightbox();
+    else if (e.key === 'ArrowLeft') lbStep(-1);
+    else if (e.key === 'ArrowRight') lbStep(1);
+    else if (e.key === 'Tab') {
+      // удерживаем фокус внутри лайтбокса
+      var f = [lbClose, lbPrev, lbNext].filter(function (b) { return !b.hidden; });
+      if (!f.length) return;
+      var i = f.indexOf(doc.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+    }
+  }
+
+  function openLightbox(list, index) {
+    ensureLightbox();
+    lbList = list;
+    lbIndex = index;
+    lbLastFocus = doc.activeElement;
+    lbShow();
+    lightbox.hidden = false;
+    void lightbox.offsetWidth;
+    lightbox.classList.add('is-open');
+    body.classList.add('lightbox-open');
+    doc.addEventListener('keydown', onLbKey);
+    // фокус — после того как лайтбокс станет видимым (иначе visibility:hidden не даёт сфокусировать)
+    window.setTimeout(function () { if (lightbox && !lightbox.hidden) lbClose.focus(); }, 40);
+  }
+
+  function closeLightbox() {
+    if (!lightbox || lightbox.hidden) return;
+    lightbox.classList.remove('is-open');
+    body.classList.remove('lightbox-open');
+    doc.removeEventListener('keydown', onLbKey);
+    var t = lightbox;
+    window.setTimeout(function () { if (!t.classList.contains('is-open')) t.hidden = true; }, 280);
+    if (lbLastFocus && lbLastFocus.focus) lbLastFocus.focus();
+  }
+
   /* ---------- Портфолио ---------- */
   var works = (Array.isArray(window.LENA_WORKS) ? window.LENA_WORKS : []).filter(function (w) {
     return w && w.title && (w.image || w.audio || w.video);
@@ -140,27 +279,129 @@
   var worksGrid = doc.getElementById('worksGrid');
   var worksToolbar = doc.getElementById('worksToolbar');
   var worksEmpty = doc.getElementById('worksEmpty');
+  var audioPlayers = [];
+
+  function fmtTime(sec) {
+    if (!isFinite(sec) || sec < 0) sec = 0;
+    sec = Math.floor(sec);
+    var m = Math.floor(sec / 60), ss = sec % 60;
+    return m + ':' + (ss < 10 ? '0' : '') + ss;
+  }
+
+  /* Свой аудиоплеер для песен: золотая кнопка, шкала и время */
+  function buildAudioPlayer(w, card) {
+    var wrap = doc.createElement('div');
+    wrap.className = 'audio-player';
+
+    var btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.className = 'audio-btn';
+    btn.setAttribute('aria-label', 'Слушать: ' + w.title);
+    btn.innerHTML =
+      '<svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>' +
+      '<svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1" fill="currentColor"/></svg>';
+
+    var range = doc.createElement('input');
+    range.type = 'range';
+    range.className = 'audio-range';
+    range.min = '0'; range.max = '100'; range.step = '0.1'; range.value = '0';
+    range.setAttribute('aria-label', 'Позиция: ' + w.title);
+
+    var time = doc.createElement('span');
+    time.className = 'audio-time';
+    time.textContent = w.note ? '0:00 / ' + w.note : '0:00';
+
+    wrap.appendChild(btn);
+    wrap.appendChild(range);
+    wrap.appendChild(time);
+
+    var audio = new Audio();
+    audio.preload = 'metadata';
+    audio.src = w.audio;
+
+    var player = { audio: audio, card: card, ready: false };
+    audioPlayers.push(player);
+
+    function onMeta() {
+      if (isFinite(audio.duration) && audio.duration > 0) {
+        player.ready = true;
+        time.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(audio.duration);
+      }
+    }
+    audio.addEventListener('loadedmetadata', onMeta);
+    audio.addEventListener('durationchange', onMeta);
+
+    audio.addEventListener('play', function () {
+      audioPlayers.forEach(function (p) { if (p !== player && !p.audio.paused) p.audio.pause(); });
+      [].forEach.call(doc.querySelectorAll('video'), function (v) { if (!v.paused) v.pause(); });
+      card.classList.add('is-playing');
+      wrap.classList.add('is-playing');
+      btn.setAttribute('aria-label', 'Пауза: ' + w.title);
+    });
+    audio.addEventListener('pause', function () {
+      card.classList.remove('is-playing');
+      wrap.classList.remove('is-playing');
+      btn.setAttribute('aria-label', 'Слушать: ' + w.title);
+    });
+    audio.addEventListener('timeupdate', function () {
+      var d = audio.duration;
+      var p = (isFinite(d) && d > 0) ? (audio.currentTime / d) * 100 : 0;
+      range.value = p;
+      range.style.setProperty('--p', p.toFixed(1) + '%');
+      var total = player.ready ? fmtTime(d) : (w.note || '');
+      time.textContent = fmtTime(audio.currentTime) + (total ? ' / ' + total : '');
+    });
+    audio.addEventListener('ended', function () {
+      audio.currentTime = 0;
+      range.value = 0;
+      range.style.setProperty('--p', '0%');
+      time.textContent = '0:00 / ' + (player.ready ? fmtTime(audio.duration) : (w.note || ''));
+    });
+    audio.addEventListener('error', function () {
+      time.textContent = w.note || '';
+    });
+
+    btn.addEventListener('click', function () {
+      if (audio.paused) {
+        var pr = audio.play();
+        if (pr && pr.catch) pr.catch(function () { time.textContent = 'Не удалось воспроизвести'; });
+      } else {
+        audio.pause();
+      }
+    });
+    range.addEventListener('input', function () {
+      if (!isFinite(audio.duration) || !audio.duration) return;
+      audio.currentTime = (range.value / 100) * audio.duration;
+      range.style.setProperty('--p', range.value + '%');
+      time.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(audio.duration);
+    });
+
+    return wrap;
+  }
 
   if (worksGrid && works.length) {
     if (worksEmpty) worksEmpty.hidden = true;
     worksGrid.hidden = false;
 
-    var cats = ['Все'];
+    var cats = ['\u0412\u0441\u0435'];
     works.forEach(function (w) {
-      var c = w.category || 'Работы';
+      var c = w.category || '\u0420\u0430\u0431\u043e\u0442\u044b';
       if (cats.indexOf(c) === -1) cats.push(c);
     });
 
     function renderWorks(cat) {
       worksGrid.textContent = '';
+      var photoList = [];
       works.forEach(function (w) {
-        if (cat !== 'Все' && (w.category || 'Работы') !== cat) return;
+        if (cat !== '\u0412\u0441\u0435' && (w.category || '\u0420\u0430\u0431\u043e\u0442\u044b') !== cat) return;
 
         var isAudio = !!w.audio;
         var isVideo = !!w.video;
+        var isPhoto = !isAudio && !isVideo;
         var card = doc.createElement(isAudio || isVideo ? 'div' : 'a');
-        card.className = 'work' + (isAudio ? ' work--audio' : '') + (isVideo ? ' work--video' : '') + (isVideo && w.wide ? ' work--video-wide' : '');
-        if (!isAudio && !isVideo) {
+        card.className = 'work' + (isAudio ? ' work--audio' : '') + (isVideo ? ' work--video' : '') +
+          (isVideo && w.wide ? ' work--video-wide' : '') + (isPhoto ? ' work--photo' : '');
+        if (isPhoto) {
           card.href = w.link || w.image;
           if (w.link) { card.target = '_blank'; card.rel = 'noopener'; }
         }
@@ -176,6 +417,9 @@
           vid.src = w.video;
           if (w.poster) vid.poster = w.poster;
           if (w.alt) vid.setAttribute('aria-label', w.alt);
+          vid.addEventListener('play', function () {
+            audioPlayers.forEach(function (p) { if (!p.audio.paused) p.audio.pause(); });
+          });
           media.appendChild(vid);
         } else if (isAudio) {
           media.setAttribute('aria-hidden', 'true');
@@ -200,13 +444,20 @@
           } else {
             media.appendChild(img);
           }
+          if (!w.link) {
+            var zoom = doc.createElement('span');
+            zoom.className = 'work-zoom';
+            zoom.setAttribute('aria-hidden', 'true');
+            zoom.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.3-4.3M11 8v6M8 11h6"/></svg>';
+            media.appendChild(zoom);
+          }
         }
 
         var cap = doc.createElement('div');
         cap.className = 'work-caption';
         var catEl = doc.createElement('span');
         catEl.className = 'work-cat';
-        catEl.textContent = w.category || 'Работы';
+        catEl.textContent = w.category || '\u0420\u0430\u0431\u043e\u0442\u044b';
         var h = doc.createElement('h3');
         h.textContent = w.title;
         cap.appendChild(catEl);
@@ -222,13 +473,19 @@
         card.appendChild(cap);
 
         if (isAudio) {
-          var audio = doc.createElement('audio');
-          audio.className = 'work-audio';
-          audio.controls = true;
-          audio.preload = 'none';
-          audio.src = w.audio;
-          if (w.alt) audio.setAttribute('aria-label', w.alt);
-          card.appendChild(audio);
+          card.appendChild(buildAudioPlayer(w, card));
+        }
+
+        if (isPhoto && !w.link) {
+          var idx = photoList.length;
+          photoList.push(w);
+          (function (list, index) {
+            card.addEventListener('click', function (e) {
+              if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+              e.preventDefault();
+              openLightbox(list, index);
+            });
+          })(photoList, idx);
         }
 
         worksGrid.appendChild(card);
@@ -253,8 +510,92 @@
       });
     }
 
-    renderWorks('Все');
+    renderWorks('\u0412\u0441\u0435');
   }
+
+  /* ---------- Портфолио в цифрах ---------- */
+  (function initStats() {
+    var stats = [].slice.call(doc.querySelectorAll('[data-stat]'));
+    if (!stats.length) return;
+    var counts = {
+      songs: works.filter(function (w) { return w.audio; }).length,
+      videos: works.filter(function (w) { return w.video; }).length,
+      photos: works.filter(function (w) { return w.image && !w.audio && !w.video; }).length,
+      services: doc.querySelectorAll('#services .svc').length
+    };
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function animate(el, to) {
+      if (reduce || !to) { el.textContent = to; return; }
+      var start = null, dur = 1100;
+      function tick(ts) {
+        if (!start) start = ts;
+        var k = Math.min((ts - start) / dur, 1);
+        var e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(to * e);
+        if (k < 1) window.requestAnimationFrame(tick);
+      }
+      window.requestAnimationFrame(tick);
+    }
+    stats.forEach(function (el) {
+      var key = el.getAttribute('data-stat');
+      if (typeof counts[key] !== 'number') return;
+      el.textContent = '0';
+      if ('IntersectionObserver' in window) {
+        var ob = new IntersectionObserver(function (entries, o) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            animate(el, counts[key]);
+            o.unobserve(el);
+          });
+        }, { threshold: 0.4 });
+        ob.observe(el);
+      } else {
+        animate(el, counts[key]);
+      }
+    });
+  })();
+
+  /* ---------- Отзывы (assets/js/reviews.js) ---------- */
+  (function initReviews() {
+    var sec = doc.getElementById('reviews');
+    var grid = doc.getElementById('reviewsGrid');
+    var list = Array.isArray(window.LENA_REVIEWS) ? window.LENA_REVIEWS.filter(function (r) {
+      return r && r.text && r.name;
+    }) : [];
+    if (!sec || !grid || !list.length) return;
+
+    list.forEach(function (r) {
+      var card = doc.createElement('figure');
+      card.className = 'review';
+      var q = doc.createElement('blockquote');
+      q.className = 'review-quote';
+      q.textContent = '\u00ab' + r.text + '\u00bb';
+      var meta = doc.createElement('figcaption');
+      meta.className = 'review-meta';
+      var av = doc.createElement('span');
+      av.className = 'review-avatar';
+      av.setAttribute('aria-hidden', 'true');
+      av.textContent = r.name.trim().charAt(0).toUpperCase();
+      var who = doc.createElement('span');
+      var nm = doc.createElement('span');
+      nm.className = 'review-name';
+      nm.textContent = r.name;
+      who.appendChild(nm);
+      if (r.role) {
+        var rl = doc.createElement('span');
+        rl.className = 'review-role';
+        rl.textContent = r.role;
+        who.appendChild(rl);
+      }
+      meta.appendChild(av);
+      meta.appendChild(who);
+      card.appendChild(q);
+      card.appendChild(meta);
+      grid.appendChild(card);
+    });
+    sec.hidden = false;
+  })();
+
 
   /* ---------- Форма заявок ---------- */
   var form = doc.getElementById('leadForm');
