@@ -27,7 +27,7 @@ GitHub Pages, ветка `main`, корень репозитория.
 
 1. Фото — положить файл в `assets/img/works/`, в `assets/js/works.js` добавить объект `{ title, category, image, imageWebp, alt, note }`.
 2. Песня — положить MP3 в `assets/audio/`, в `works.js` добавить объект `{ title, category: 'Песни', audio, alt, note }` — карточка покажет плеер.
-3. Видео — положить MP4 в `assets/video/` (до ~20–30 МБ, H.264, 720p), обложку — в `assets/img/works/`, в `works.js` добавить объект `{ title, category: 'Видео', video, poster, alt, note }`.
+3. Видео — положить MP4 в `assets/video/` (до ~20–30 МБ, H.264, 720p), обложку — в `assets/img/works/`, в `works.js` добавить объект `{ title, category: 'Видео', video, poster, alt, note }` (для горизонтального ролика добавить `wide: true` — карточка станет 16:9).
 4. Категории: «Фотосессии», «Портреты», «Семья», «Видео», «Бизнес», «Песни», «Креатив». Фильтры появляются, когда категорий две и больше.
 
 ## Как добавить контакты

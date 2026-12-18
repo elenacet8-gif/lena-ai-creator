@@ -252,6 +252,7 @@ ul,ol{padding:0;list-style:none}
 .work-ico{position:relative;z-index:1;font:500 clamp(64px,7.4vw,92px)/1 var(--display);color:var(--gold-hi);transform:translateY(-2px)}
 .work-audio{display:block;width:calc(100% - 40px);margin:0 20px 22px;height:40px;accent-color:var(--gold)}
 .work--video .work-media{aspect-ratio:9/16;background:#000}
+.work--video-wide .work-media{aspect-ratio:16/9}
 .work-video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
 .works-empty{
   border:1px solid var(--line);border-radius:8px;padding:clamp(28px,5vw,54px);

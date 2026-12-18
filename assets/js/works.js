@@ -90,6 +90,39 @@ window.LENA_WORKS = [
     note: '0:44'
   },
   {
+    title: 'Концерт',
+    category: 'Видео',
+    video: 'assets/video/02-koncert.mp4',
+    poster: 'assets/img/works/video-02-poster.jpg',
+    alt: 'Концертный видеоролик, 15 секунд',
+    note: '0:15 · вертикальный формат'
+  },
+  {
+    title: 'Презентация',
+    category: 'Видео',
+    video: 'assets/video/03-prezentaciya.mp4',
+    poster: 'assets/img/works/video-03-poster.jpg',
+    alt: 'Видеопрезентация, 30 секунд',
+    note: '0:30 · вертикальный формат'
+  },
+  {
+    title: 'Реклама бренда',
+    category: 'Видео',
+    video: 'assets/video/04-reklama.mp4',
+    poster: 'assets/img/works/video-04-poster.jpg',
+    alt: 'Рекламный ролик бренда, 30 секунд',
+    note: '0:30 · вертикальный формат'
+  },
+  {
+    title: 'Трансформация кухонного гарнитура',
+    category: 'Видео',
+    video: 'assets/video/05-kuhnya.mp4',
+    poster: 'assets/img/works/video-05-poster.jpg',
+    wide: true,
+    alt: 'Трансформация кухонного гарнитура, горизонтальное видео 31 секунда',
+    note: '0:31 · горизонтальный формат'
+  },
+  {
     title: 'Короткое видео',
     category: 'Видео',
     video: 'assets/video/01-video.mp4',

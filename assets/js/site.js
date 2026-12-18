@@ -159,7 +159,7 @@
         var isAudio = !!w.audio;
         var isVideo = !!w.video;
         var card = doc.createElement(isAudio || isVideo ? 'div' : 'a');
-        card.className = 'work' + (isAudio ? ' work--audio' : '') + (isVideo ? ' work--video' : '');
+        card.className = 'work' + (isAudio ? ' work--audio' : '') + (isVideo ? ' work--video' : '') + (isVideo && w.wide ? ' work--video-wide' : '');
         if (!isAudio && !isVideo) {
           card.href = w.link || w.image;
           if (w.link) { card.target = '_blank'; card.rel = 'noopener'; }
