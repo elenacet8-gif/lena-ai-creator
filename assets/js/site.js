@@ -19,7 +19,7 @@
        { label: 'Email',    value: 'name@mail.ru', href: 'mailto:name@mail.ru' }
      --------------------------------------------------------- */
   var CONTACTS = [
-    // { label: 'Telegram', value: '@username', href: 'https://t.me/username' },
+    { label: 'ВКонтакте', value: 'Группа «Искусственный интеллект»', href: 'https://vk.ru/club243040549' },
   ];
 
   /* ---------------------------------------------------------
