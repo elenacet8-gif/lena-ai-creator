@@ -165,7 +165,6 @@ ul,ol{padding:0;list-style:none}
 .portrait-frame{
   position:relative;aspect-ratio:4/5;overflow:hidden;
   border-radius:999px 999px 20px 20px;
-  border:1px solid var(--line-strong);
   background:linear-gradient(160deg,#3a2a18,#120f0b 62%);
   box-shadow:0 30px 90px rgba(0,0,0,.55);
 }
