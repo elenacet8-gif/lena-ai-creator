@@ -135,7 +135,7 @@
 
   /* ---------- Портфолио ---------- */
   var works = (Array.isArray(window.LENA_WORKS) ? window.LENA_WORKS : []).filter(function (w) {
-    return w && w.title && w.image;
+    return w && w.title && (w.image || w.audio);
   });
   var worksGrid = doc.getElementById('worksGrid');
   var worksToolbar = doc.getElementById('worksToolbar');
@@ -156,28 +156,39 @@
       works.forEach(function (w) {
         if (cat !== 'Все' && (w.category || 'Работы') !== cat) return;
 
-        var card = doc.createElement('a');
-        card.className = 'work';
-        card.href = w.link || w.image;
-        if (w.link) { card.target = '_blank'; card.rel = 'noopener'; }
+        var isAudio = !!w.audio;
+        var card = doc.createElement(isAudio ? 'div' : 'a');
+        card.className = 'work' + (isAudio ? ' work--audio' : '');
+        if (!isAudio) {
+          card.href = w.link || w.image;
+          if (w.link) { card.target = '_blank'; card.rel = 'noopener'; }
+        }
 
         var media = doc.createElement('div');
         media.className = 'work-media';
-        var img = doc.createElement('img');
-        img.src = w.image;
-        img.alt = w.alt || w.title;
-        img.loading = 'lazy';
-        img.decoding = 'async';
-        if (w.imageWebp) {
-          var picture = doc.createElement('picture');
-          var source = doc.createElement('source');
-          source.type = 'image/webp';
-          source.srcset = w.imageWebp;
-          picture.appendChild(source);
-          picture.appendChild(img);
-          media.appendChild(picture);
+        if (isAudio) {
+          media.setAttribute('aria-hidden', 'true');
+          var ico = doc.createElement('span');
+          ico.className = 'work-ico';
+          ico.textContent = '\u266A';
+          media.appendChild(ico);
         } else {
-          media.appendChild(img);
+          var img = doc.createElement('img');
+          img.src = w.image;
+          img.alt = w.alt || w.title;
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          if (w.imageWebp) {
+            var picture = doc.createElement('picture');
+            var source = doc.createElement('source');
+            source.type = 'image/webp';
+            source.srcset = w.imageWebp;
+            picture.appendChild(source);
+            picture.appendChild(img);
+            media.appendChild(picture);
+          } else {
+            media.appendChild(img);
+          }
         }
 
         var cap = doc.createElement('div');
@@ -198,6 +209,17 @@
 
         card.appendChild(media);
         card.appendChild(cap);
+
+        if (isAudio) {
+          var audio = doc.createElement('audio');
+          audio.className = 'work-audio';
+          audio.controls = true;
+          audio.preload = 'none';
+          audio.src = w.audio;
+          if (w.alt) audio.setAttribute('aria-label', w.alt);
+          card.appendChild(audio);
+        }
+
         worksGrid.appendChild(card);
       });
     }
