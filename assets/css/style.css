@@ -206,8 +206,8 @@ ul,ol{padding:0;list-style:none}
   padding:26px 0;border-bottom:1px solid var(--line);
 }
 .price-name{font:500 24px/1.25 var(--display);color:var(--ink)}
-.price-val{display:flex;flex-direction:column;gap:6px;text-align:right;color:var(--ink-soft);font-size:15px}
-.price-val b{font:500 22px/1.2 var(--display);color:var(--gold-hi);font-weight:500}
+.price-val{display:flex;flex-direction:column;gap:6px;text-align:right;color:var(--gold-hi);font:500 24px/1.25 var(--display)}
+.price-val b{font:inherit;font-weight:500}
 .price-note{
   display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center;
   margin-top:28px;color:var(--muted);font-size:14px;
