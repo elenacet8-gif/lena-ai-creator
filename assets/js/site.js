@@ -280,20 +280,22 @@
   }
 
   /* ---------- Баннер с прайсом в разделе «Что я создаю» ---------- */
-  var priceBanner = doc.getElementById('priceBanner');
-  if (priceBanner) {
-    priceBanner.addEventListener('click', function (e) {
+  var priceLinks = doc.querySelectorAll('#priceBanner, [data-price-open]');
+  Array.prototype.forEach.call(priceLinks, function (link) {
+    link.addEventListener('click', function (e) {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+      var href = link.getAttribute('href');
+      if (!href) return;
       e.preventDefault();
       openLightbox([{
-        image: priceBanner.getAttribute('href'),
+        image: href,
         alt: 'Прайс LENA AI CREATOR: фото, видео, музыка и подарки',
         title: 'Прайс',
         note: 'Фото \u00b7 видео \u00b7 музыка \u00b7 подарки',
         doc: true
       }], 0);
     });
-  }
+  });
 
   /* ---------- Портфолио ---------- */
   var works = (Array.isArray(window.LENA_WORKS) ? window.LENA_WORKS : []).filter(function (w) {
