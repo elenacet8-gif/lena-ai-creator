@@ -90,11 +90,11 @@ window.LENA_WORKS = [
     note: '0:44'
   },
   {
-    title: 'Концерт',
+    title: 'Трансформация кухни',
     category: 'Видео',
     video: 'assets/video/02-koncert.mp4',
     poster: 'assets/img/works/video-02-poster.jpg',
-    alt: 'Концертный видеоролик, 15 секунд',
+    alt: 'Трансформация кухни: видео до и после, 15 секунд',
     note: '0:15 · вертикальный формат'
   },
   {
