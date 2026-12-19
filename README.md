@@ -1,6 +1,6 @@
 # LENA AI CREATOR
 
-Сайт-портфолио: https://elenacet8-gif.github.io/lena-ai-creator/
+Сайт-портфолио: https://lenacreator.ru/
 GitHub Pages, ветка `main`, корень репозитория.
 
 ## Структура

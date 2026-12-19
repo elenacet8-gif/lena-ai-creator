@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://elenacet8-gif.github.io/lena-ai-creator/sitemap.xml
+Sitemap: https://lenacreator.ru/sitemap.xml
