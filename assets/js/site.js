@@ -622,6 +622,91 @@
   })();
 
 
+  /* ---------- Актуальные новости (assets/js/news.js) ---------- */
+  (function initNews() {
+    var sec = doc.getElementById('news');
+    var grid = doc.getElementById('newsGrid');
+    if (!sec || !grid) return;
+
+    var list = Array.isArray(window.LENA_NEWS) ? window.LENA_NEWS.filter(function (n) {
+      return n && n.image && (n.caption || n.title);
+    }) : [];
+
+    if (!list.length) {
+      sec.hidden = true;
+      [].forEach.call(doc.querySelectorAll('a[href="#news"]'), function (a) {
+        if (a.parentNode) a.parentNode.removeChild(a);
+      });
+      return;
+    }
+
+    var lbItems = list.map(function (n) {
+      return {
+        image: n.image,
+        title: n.caption || n.title,
+        note: n.date || '',
+        alt: n.alt || n.caption || n.title || ''
+      };
+    });
+
+    list.forEach(function (n, i) {
+      var card = doc.createElement('article');
+      card.className = 'news-item';
+
+      var media = doc.createElement('a');
+      media.className = 'news-media';
+      media.href = n.image;
+      media.setAttribute('aria-label', 'Открыть фото: ' + (n.caption || n.title));
+
+      var img = doc.createElement('img');
+      img.src = n.image;
+      img.alt = n.alt || n.caption || n.title || '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      if (n.imageWebp) {
+        var picture = doc.createElement('picture');
+        var source = doc.createElement('source');
+        source.type = 'image/webp';
+        source.srcset = n.imageWebp;
+        picture.appendChild(source);
+        picture.appendChild(img);
+        media.appendChild(picture);
+      } else {
+        media.appendChild(img);
+      }
+      media.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button === 1) return;
+        e.preventDefault();
+        openLightbox(lbItems, i);
+      });
+
+      var bodyEl = doc.createElement('div');
+      bodyEl.className = 'news-body';
+      if (n.date) {
+        var dt = doc.createElement('span');
+        dt.className = 'news-date';
+        dt.textContent = n.date;
+        bodyEl.appendChild(dt);
+      }
+      var cap = doc.createElement('p');
+      cap.className = 'news-caption';
+      cap.textContent = n.caption || n.title;
+      bodyEl.appendChild(cap);
+      if (n.text) {
+        var tx = doc.createElement('p');
+        tx.className = 'news-text';
+        tx.textContent = n.text;
+        bodyEl.appendChild(tx);
+      }
+
+      card.appendChild(media);
+      card.appendChild(bodyEl);
+      grid.appendChild(card);
+    });
+
+    sec.hidden = false;
+  })();
+
   /* ---------- Форма заявок ---------- */
   var form = doc.getElementById('leadForm');
   var statusBox = doc.getElementById('status');
