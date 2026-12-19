@@ -98,11 +98,11 @@ window.LENA_WORKS = [
     note: '0:15 · вертикальный формат'
   },
   {
-    title: 'Презентация',
+    title: 'Концерт',
     category: 'Видео',
     video: 'assets/video/03-prezentaciya.mp4',
     poster: 'assets/img/works/video-03-poster.jpg',
-    alt: 'Видеопрезентация, 30 секунд',
+    alt: 'Концертный видеоролик, 30 секунд',
     note: '0:30 · вертикальный формат'
   },
   {
@@ -114,12 +114,12 @@ window.LENA_WORKS = [
     note: '0:30 · вертикальный формат'
   },
   {
-    title: 'Трансформация кухонного гарнитура',
+    title: 'Презентация',
     category: 'Видео',
     video: 'assets/video/05-kuhnya.mp4',
     poster: 'assets/img/works/video-05-poster.jpg',
     wide: true,
-    alt: 'Трансформация кухонного гарнитура, горизонтальное видео 31 секунда',
+    alt: 'Видеопрезентация, горизонтальное видео 31 секунда',
     note: '0:31 · горизонтальный формат'
   },
   {
