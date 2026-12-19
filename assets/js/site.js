@@ -433,6 +433,7 @@
 
         var media = doc.createElement('div');
         media.className = 'work-media';
+        if (w.ratio) media.style.aspectRatio = w.ratio;
         if (isVideo) {
           var vid = doc.createElement('video');
           vid.className = 'work-video';

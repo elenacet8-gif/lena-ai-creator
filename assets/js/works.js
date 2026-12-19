@@ -12,6 +12,7 @@
      alt         — короткое описание (для незрячих и поиска)
      note        — подпись под названием (необязательно)
      link        — ссылка на видео/работу (необязательно)
+     ratio       — пропорции кадра, если карточка не 4:5, например '9 / 16' (необязательно)
    ============================================================= */
 window.LENA_WORKS = [
   {
@@ -53,6 +54,56 @@ window.LENA_WORKS = [
     imageWebp: 'assets/img/works/05-teplyy-svet-sredi-eley.webp',
     alt: 'Портрет девушки в белой шубе у заснеженной ели в тёплом свете',
     note: 'Белый мех и мягкое солнце зимнего утра'
+  },
+  {
+    title: 'Кофе у окна',
+    category: 'Фотосессии',
+    image: 'assets/img/works/06-kofe-u-okna.jpg',
+    imageWebp: 'assets/img/works/06-kofe-u-okna.webp',
+    alt: 'Девушка в белом вязаном свитере и джинсах сидит у окна кофейни с чашкой кофе',
+    note: 'Тёплый дневной свет, вязаный свитер и чашка кофе'
+  },
+  {
+    title: 'Чёрное атласное платье',
+    category: 'Фотосессии',
+    image: 'assets/img/works/07-chernoe-atlasnoe-plate.jpg',
+    imageWebp: 'assets/img/works/07-chernoe-atlasnoe-plate.webp',
+    ratio: '9 / 16',
+    alt: 'Девушка в чёрном атласном платье на тонких бретелях на тёмном фоне',
+    note: 'Студийный портрет в полный рост'
+  },
+  {
+    title: 'Плащ и город',
+    category: 'Фотосессии',
+    image: 'assets/img/works/08-plashch-i-gorod.jpg',
+    imageWebp: 'assets/img/works/08-plashch-i-gorod.webp',
+    ratio: '9 / 16',
+    alt: 'Девушка в бежевом плаще, белом свитере и чёрных брюках идёт по улице',
+    note: 'Прогулка по осенней улице в бежевом плаще'
+  },
+  {
+    title: 'Серьга с жёлтым камнем',
+    category: 'Фотосессии',
+    image: 'assets/img/works/09-serezhka-s-zheltym-kamnem.jpg',
+    imageWebp: 'assets/img/works/09-serezhka-s-zheltym-kamnem.webp',
+    alt: 'Крупный план: профиль девушки и длинная серьга с жёлтым бриллиантом',
+    note: 'Крупный план: блеск и детали'
+  },
+  {
+    title: 'Neon Show',
+    category: 'Фотосессии',
+    image: 'assets/img/works/10-neon-show.jpg',
+    imageWebp: 'assets/img/works/10-neon-show.webp',
+    alt: 'Девушка в яркой розовой куртке и салатовых брюках на заснеженной улице, надпись Neon Show Pink Mood',
+    note: 'Неон, снег и настроение Pink Mood'
+  },
+  {
+    title: 'Улыбка крупным планом',
+    category: 'Фотосессии',
+    image: 'assets/img/works/11-ulybka-krupnym-planom.jpg',
+    imageWebp: 'assets/img/works/11-ulybka-krupnym-planom.webp',
+    alt: 'Крупный план улыбающейся девушки со светлыми волосами в белом топе',
+    note: 'Тёплый свет и мягкая улыбка'
   },
   {
     title: 'Саня, с днём рождения!',
