@@ -656,6 +656,7 @@
       var media = doc.createElement('a');
       media.className = 'news-media';
       media.href = n.image;
+      if (n.ratio) media.style.aspectRatio = n.ratio;
       media.setAttribute('aria-label', 'Открыть фото: ' + (n.caption || n.title));
 
       var img = doc.createElement('img');
@@ -697,6 +698,14 @@
         tx.className = 'news-text';
         tx.textContent = n.text;
         bodyEl.appendChild(tx);
+      }
+      if (n.link) {
+        var lk = doc.createElement('a');
+        lk.className = 'news-link';
+        lk.href = n.link;
+        lk.textContent = n.linkText || 'Подробнее';
+        if (/^https?:/.test(n.link)) { lk.target = '_blank'; lk.rel = 'noopener'; }
+        bodyEl.appendChild(lk);
       }
 
       card.appendChild(media);
