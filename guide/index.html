@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интерактивный гайд «Искусство фотореализма» — LENA AI CREATOR</title>
+  <meta name="description" content="36 готовых промптов и понятная система, чтобы делать реалистичные AI-фотосессии с сохранением лица в ChatGPT. Интерактивный гайд LENA AI CREATOR.">
+  <meta name="theme-color" content="#0a0908">
+  <meta name="color-scheme" content="dark">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="LENA AI CREATOR">
+  <meta property="og:title" content="Интерактивный гайд «Искусство фотореализма» — LENA AI CREATOR">
+  <meta property="og:description" content="Ваша AI-фотосессия, где вы — это вы. 36 промптов и система для реалистичных AI-кадров с сохранением лица.">
+  <meta property="og:url" content="https://lenacreator.ru/guide/">
+  <meta property="og:image" content="https://lenacreator.ru/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="https://lenacreator.ru/favicon.svg" type="image/svg+xml">
+
+  <style>
+    /* Шрифты — с основного сайта (локальные, без внешних запросов) */
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;
+      src:url('https://lenacreator.ru/assets/fonts/playfair-display-cyrillic.woff2') format('woff2');
+      unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:'Playfair Display';font-style:normal;font-weight:400 900;font-display:swap;
+      src:url('https://lenacreator.ru/assets/fonts/playfair-display-latin.woff2') format('woff2');
+      unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;
+      src:url('https://lenacreator.ru/assets/fonts/manrope-var-cyrillic.woff2') format('woff2');
+      unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+    @font-face{font-family:'Manrope';font-style:normal;font-weight:200 800;font-display:swap;
+      src:url('https://lenacreator.ru/assets/fonts/manrope-var-latin.woff2') format('woff2');
+      unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+
+    :root{
+      --bg:#0a0908; --bg-2:#100e0b; --panel:#14110d; --panel-2:#1a1611;
+      --gold:#d9ad62; --gold-hi:#f3d69b; --gold-lo:#a67c39;
+      --ink:#f5efe5; --ink-soft:#ded4c4; --muted:#a79b89;
+      --line:rgba(217,173,98,.16); --line-strong:rgba(217,173,98,.38);
+      --display:'Playfair Display',Georgia,'Times New Roman',serif;
+      --text:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+      --wrap:1180px; --ease:cubic-bezier(.22,.7,.2,1);
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+    body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--text);
+      -webkit-font-smoothing:antialiased;overflow-x:hidden}
+    img{display:block;max-width:100%}
+    a{color:inherit;text-decoration:none}
+    h1,h2,h3,h4,p,ul,ol,figure{margin:0}
+    ul,ol{padding:0;list-style:none}
+    ::selection{background:var(--gold);color:#120d07}
+    :focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:4px}
+
+    .wrap{width:min(var(--wrap),92vw);margin-inline:auto}
+    .eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+    .section{padding:clamp(64px,8vw,116px) 0;border-top:1px solid var(--line)}
+    .section h2{font-family:var(--display);font-weight:600;font-size:clamp(1.9rem,3.6vw,3rem);
+      line-height:1.12;letter-spacing:-.01em;margin:.4em 0 .5em}
+    .lead{color:var(--ink-soft);font-size:clamp(1rem,1.3vw,1.14rem);max-width:62ch}
+
+    /* ---------- Кнопки ---------- */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:15px 28px;border:0;border-radius:4px;
+      background:linear-gradient(120deg,var(--gold) 0%,var(--gold-hi) 55%,var(--gold) 100%);
+      background-size:180% 100%;color:#17110a;font-weight:700;font-size:15px;letter-spacing:.02em;
+      line-height:1.2;text-align:center;
+      transition:background-position .5s var(--ease),transform .25s var(--ease),box-shadow .3s var(--ease)}
+    .btn:hover{background-position:100% 0;box-shadow:0 12px 34px rgba(217,173,98,.22);transform:translateY(-1px)}
+    .btn:active{transform:translateY(0)}
+    .btn--ghost{background:transparent;border:1px solid var(--line-strong);color:var(--gold-hi)}
+    .btn--ghost:hover{background:rgba(217,173,98,.08);border-color:var(--gold);box-shadow:none}
+    .btn--sm{padding:11px 20px;font-size:13px}
+    .btn--wide{width:100%}
+
+    /* ---------- Шапка ---------- */
+    .hdr{position:sticky;top:0;z-index:50;background:rgba(10,9,8,.9);backdrop-filter:blur(12px);
+      border-bottom:1px solid var(--line)}
+    .hdr-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+    .brand{font-family:var(--display);font-weight:700;letter-spacing:.06em;font-size:1.02rem}
+    .brand span{color:var(--gold)}
+    .hdr .btn{padding:10px 18px;font-size:13px}
+
+    /* ---------- Первый экран ---------- */
+    .hero{position:relative;padding:clamp(56px,8vw,110px) 0 clamp(52px,7vw,96px);overflow:hidden}
+    .hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+      background:radial-gradient(60% 60% at 78% 0%,rgba(217,173,98,.14),transparent 60%),
+                 radial-gradient(50% 50% at 0% 100%,rgba(217,173,98,.07),transparent 60%)}
+    .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+    .hero h1{font-family:var(--display);font-weight:600;font-size:clamp(2.35rem,5.6vw,4.3rem);
+      line-height:1.05;letter-spacing:-.015em;margin:14px 0 22px}
+    .hero h1 em{font-style:italic;color:var(--gold-hi)}
+    .hero .lead{max-width:56ch}
+    .hero-bullets{display:flex;flex-wrap:wrap;gap:10px 18px;margin:26px 0 30px;color:var(--ink-soft);font-size:15px}
+    .hero-bullets li{display:flex;align-items:baseline;gap:9px}
+    .hero-bullets li::before{content:"✦";color:var(--gold);font-size:12px}
+    .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+    .hero-note{margin-top:16px;color:var(--muted);font-size:13.5px;line-height:1.5}
+    .hero-note b{color:var(--gold-hi);font-weight:700}
+
+    .hero-art{position:relative}
+    .hero-card{background:linear-gradient(160deg,var(--panel-2),var(--bg-2));border:1px solid var(--line-strong);
+      border-radius:16px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+    .hero-card small{display:block;color:var(--muted);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+    .hero-card h3{font-family:var(--display);font-size:1.25rem;font-weight:600;margin:6px 0 14px}
+    .prompt-box{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:14px;
+      font-size:13px;line-height:1.55;color:var(--ink-soft)}
+    .prompt-box .mono{display:block;color:var(--gold-hi);font-size:11px;letter-spacing:.18em;
+      text-transform:uppercase;margin-bottom:8px}
+    .copy-btn{display:inline-block;margin-top:12px;background:var(--gold);color:#17110a;border-radius:6px;
+      font-weight:700;font-size:12.5px;padding:8px 12px}
+
+    /* ---------- Проблема ---------- */
+    .pains{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:26px 0 22px;max-width:920px}
+    .pains li{padding-left:24px;position:relative;color:var(--ink-soft)}
+    .pains li::before{content:"—";position:absolute;left:0;color:var(--gold)}
+
+    /* ---------- Что внутри ---------- */
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:34px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;
+      transition:border-color .25s var(--ease),transform .25s var(--ease)}
+    .card:hover{border-color:var(--line-strong);transform:translateY(-2px)}
+    .card h3{font-family:var(--display);font-size:1.22rem;font-weight:600;margin-bottom:10px}
+    .card p{color:var(--muted);font-size:14.5px;line-height:1.6}
+    .card .num{display:block;color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.12em;margin-bottom:10px}
+
+    /* ---------- Как работает ---------- */
+    .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:30px;counter-reset:st}
+    .step{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:20px}
+    .step::before{counter-increment:st;content:"0" counter(st);display:block;color:var(--gold);
+      font-family:var(--display);font-size:1.5rem;margin-bottom:8px}
+    .step h3{font-size:1.02rem;font-weight:700;margin-bottom:6px}
+    .step p{color:var(--muted);font-size:14px;line-height:1.55}
+    .steps-note{margin-top:18px;color:var(--muted);font-size:14px}
+
+    /* ---------- До / после ---------- */
+    .compare{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+    .beforeafter{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px dashed var(--line-strong);
+      border-radius:14px;overflow:hidden;background:var(--bg-2);min-height:260px}
+    .ba-half{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+      padding:18px;color:var(--muted);font-size:13px;text-align:center}
+    .ba-half strong{color:var(--gold-hi);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+    .ba-half:first-child{border-right:1px dashed var(--line)}
+    .compare figcaption{margin-top:10px;color:var(--muted);font-size:13px}
+
+    /* ---------- Кому подходит ---------- */
+    .fits{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:start}
+    .fit-list li{padding:16px 0;border-bottom:1px solid var(--line)}
+    .fit-list li:last-child{border-bottom:0}
+    .fit-list b{display:block;font-size:1.02rem;margin-bottom:3px}
+    .fit-list span{color:var(--muted);font-size:14.5px}
+    .notfit{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+    .notfit h3{font-family:var(--display);font-size:1.2rem;font-weight:600;margin-bottom:8px}
+    .notfit p{color:var(--muted);font-size:14.5px}
+    .notfit a{color:var(--gold-hi);text-decoration:underline;text-underline-offset:3px}
+
+    /* ---------- Об авторе ---------- */
+    .author{display:grid;grid-template-columns:220px 1fr;gap:28px;align-items:center}
+    .author img{width:100%;border-radius:14px;border:1px solid var(--line)}
+    .author p{color:var(--ink-soft);font-size:1.02rem;max-width:60ch}
+    .author .more{display:inline-block;margin-top:14px;color:var(--gold-hi);border-bottom:1px solid var(--line-strong)}
+
+    /* ---------- Тарифы ---------- */
+    .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:34px;align-items:start}
+    .plan{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;
+      display:flex;flex-direction:column;gap:14px}
+    .plan--featured{border-color:var(--gold);box-shadow:0 20px 60px rgba(217,173,98,.12);position:relative}
+    .plan-badge{position:absolute;top:-13px;left:24px;background:var(--gold);color:#17110a;
+      font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+    .plan h3{font-family:var(--display);font-size:1.45rem;font-weight:600}
+    .plan .price{font-family:var(--display);font-size:2.3rem;line-height:1;color:var(--gold-hi)}
+    .plan .price small{font-family:var(--text);font-size:13px;color:var(--muted);font-weight:500}
+    .plan ul{display:flex;flex-direction:column;gap:8px}
+    .plan li{padding-left:22px;position:relative;color:var(--ink-soft);font-size:14.6px}
+    .plan li::before{content:"✦";position:absolute;left:0;top:1px;color:var(--gold);font-size:11px}
+    .plan .btn{margin-top:auto}
+    .plan-note{margin-top:22px;color:var(--muted);font-size:13.5px}
+
+    /* ---------- FAQ ---------- */
+    .faq{margin-top:32px;border-top:1px solid var(--line)}
+    details{border-bottom:1px solid var(--line)}
+    summary{padding:18px 0;cursor:pointer;font-weight:600;font-size:1.02rem;list-style:none;
+      display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+    summary::-webkit-details-marker{display:none}
+    summary::after{content:"+";color:var(--gold);font-size:1.3rem;line-height:1;flex:none}
+    details[open] summary::after{content:"−"}
+    details p{padding:0 0 18px;color:var(--muted);max-width:80ch;font-size:15px}
+
+    /* ---------- Гарантия ---------- */
+    .secure{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px;margin-top:24px}
+    .secure li{padding-left:26px;position:relative;color:var(--ink-soft)}
+    .secure li::before{content:"✓";position:absolute;left:0;color:var(--gold)}
+    .disclaimer{margin-top:22px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;
+      color:var(--muted);font-size:13.5px;background:var(--panel)}
+
+    /* ---------- Финальный CTA ---------- */
+    .final{padding:clamp(72px,9vw,130px) 0;text-align:center;border-top:1px solid var(--line);
+      background:radial-gradient(50% 70% at 50% 0%,rgba(217,173,98,.12),transparent 70%),var(--bg-2)}
+    .final h2{font-family:var(--display);font-size:clamp(2rem,4.4vw,3.4rem);font-weight:600;line-height:1.1;
+      margin:16px auto 18px;max-width:20ch}
+    .final p{color:var(--ink-soft);max-width:60ch;margin:0 auto 26px}
+    .final .btn{font-size:16px;padding:18px 36px}
+
+    /* ---------- Подвал ---------- */
+    footer{border-top:1px solid var(--line);padding:36px 0 48px;color:var(--muted);font-size:13.5px}
+    .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 28px}
+    .foot a{color:var(--ink-soft)}
+    .foot a:hover{color:var(--gold-hi)}
+    .foot-links{display:flex;flex-wrap:wrap;gap:16px 22px}
+
+    /* ---------- Адаптив ---------- */
+    @media (max-width:980px){
+      .hero-in{grid-template-columns:1fr;gap:34px}
+      .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .fits{grid-template-columns:1fr}
+      .plans{grid-template-columns:1fr}
+      .author{grid-template-columns:140px 1fr}
+      .compare{grid-template-columns:1fr}
+    }
+    @media (max-width:600px){
+      .cards{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .pains{grid-template-columns:1fr}
+      .secure{grid-template-columns:1fr}
+      .hero-bullets{display:block}
+      .hero-bullets li{margin-bottom:6px}
+      .author{grid-template-columns:1fr}
+      .author img{max-width:180px}
+      .hdr .btn{padding:9px 14px}
+      .brand{font-size:.9rem}
+      .beforeafter{grid-template-columns:1fr;min-height:0}
+      .ba-half:first-child{border-right:0;border-bottom:1px dashed var(--line)}
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Интерактивный гайд «Искусство фотореализма»",
+    "brand": {"@type": "Brand", "name": "LENA AI CREATOR"},
+    "description": "36 готовых промптов и понятная система для реалистичных AI-фотосессий с сохранением лица: beauty, fashion, lifestyle, деловые, сезонные и семейные сценарии.",
+    "offers": [
+      {"@type": "Offer", "name": "Гайд", "price": "990", "priceCurrency": "RUB",
+       "availability": "https://schema.org/InStock"},
+      {"@type": "Offer", "name": "Гайд + сопровождение", "price": "2490", "priceCurrency": "RUB",
+       "availability": "https://schema.org/InStock"}
+    ]
+  }
+  </script>
+</head>
+
+<body>
+
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="https://lenacreator.ru/">LENA <span>AI</span> CREATOR</a>
+    <a class="btn btn--sm" href="#tarify">Купить гайд</a>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== 1. Первый экран ===== -->
+<section class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <p class="eyebrow">Интерактивный гайд по AI-фотореализму</p>
+      <h1>Ваша AI-фотосессия, где <em>вы — это вы</em></h1>
+      <p class="lead">36 готовых промптов и понятная система, чтобы делать реалистичные AI-кадры с сохранением лица — в ChatGPT, за один вечер, без студии и фотографа.</p>
+
+      <ul class="hero-bullets">
+        <li>36 промптов на русском и английском</li>
+        <li>9 направлений: beauty, fashion, lifestyle, деловые, сезонные, семейные</li>
+        <li>31 пример результата внутри</li>
+        <li>Работает офлайн — с телефона и компьютера</li>
+      </ul>
+
+      <div class="hero-cta">
+        <!-- TODO: подставить ссылку на оплату тарифа «Гайд» (990 ₽) -->
+        <a class="btn" href="#tarify">Купить гайд — 990 ₽</a>
+        <!-- TODO: подставить ссылку на оплату тарифа «Гайд + сопровождение» -->
+        <a class="btn btn--ghost" href="#tarify">С сопровождением — 2 490 ₽</a>
+      </div>
+      <p class="hero-note">Доступ сразу после оплаты: интерактивная веб-версия + PDF для печати и телефона.<br>
+        <b>Первым 10 покупателям — 990 ₽.</b></p>
+    </div>
+
+    <aside class="hero-art" aria-hidden="true">
+      <div class="hero-card">
+        <small>Карточка 01 из 36</small>
+        <h3>Универсальный блок сохранения внешности</h3>
+        <div class="prompt-box">
+          <span class="mono">RU · Русский</span>
+          Используй загруженную фотографию как основной референс внешности и личности человека. При создании нового изображения максимально точно сохрани его узнаваемые индивидуальные черты: форму и пропорции лица, лоб, скулы, линию челюсти…
+          <span class="copy-btn">Скопировать RU</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===== 2. Проблема ===== -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">01 · Знакомо?</p>
+    <h2>Красиво — но не вы</h2>
+    <ul class="pains">
+      <li>«Картинка красивая, но это не я»</li>
+      <li>«Лицо пластиковое, кожа как у куклы»</li>
+      <li>«Руки не те, фон не тот, свет не такой»</li>
+      <li>«Промпты валяются в заметках, и каждый раз начинаю с нуля»</li>
+      <li>«Час подбираю слова — получается одна удачная картинка из десяти»</li>
+    </ul>
+    <p class="lead">Бесплатные промпты из чатов не работают, потому что это набор случайных фраз без системы. Красивая картинка получается случайно — и непонятно, что менять, если что-то пошло не так. Гайд «Искусство фотореализма» переводит это из «угадайки» в управляемый процесс: <b>референс → карточка → серия → правка</b>.</p>
+  </div>
+</section>
+
+<!-- ===== 3. Что внутри ===== -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">02 · Содержание</p>
+    <h2>Что внутри гайда</h2>
+
+    <div class="cards">
+      <article class="card">
+        <span class="num">36</span>
+        <h3>Готовые промпты</h3>
+        <p>Портреты, beauty, fashion, lifestyle, деловые, сезонные, романтические и семейные сценарии, дополнительные стили и универсальные блоки. Каждый промпт — в русской и английской версии.</p>
+      </article>
+      <article class="card">
+        <span class="num">Система</span>
+        <h3>Понятный процесс</h3>
+        <p>Быстрый старт за 15 минут, выбор референса, адаптация карточки под себя, правило «меняй один параметр», сохранение удачных результатов.</p>
+      </article>
+      <article class="card">
+        <span class="num">Диагностика</span>
+        <h3>Исправление ошибок</h3>
+        <p>Отдельные промпты-исправления: реалистичная кожа, волосы, руки и анатомия, профессиональный свет, негативный промпт. Понимаете, что делать, если не получилось.</p>
+      </article>
+      <article class="card">
+        <span class="num">31</span>
+        <h3>Пример результата</h3>
+        <p>К каждой карточке — пример-картинка: видно, к какому результату ведёт промпт.</p>
+      </article>
+      <article class="card">
+        <span class="num">Формат</span>
+        <h3>Интерактивно и офлайн</h3>
+        <p>Открываете нужный раздел, ищете карточку через поиск, копируете промпт одной кнопкой. Работает без интернета на телефоне и компьютере.</p>
+      </article>
+      <article class="card">
+        <span class="num">Версия</span>
+        <h3>Обновляемая</h3>
+        <p>Закрытая веб-версия, которую можно дополнять новыми карточками — доступ всегда по вашей персональной ссылке.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4. Как работает ===== -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">03 · Процесс</p>
+    <h2>Как вы начнёте работать</h2>
+    <div class="steps">
+      <div class="step">
+        <h3>Выберите задачу</h3>
+        <p>Портрет, деловой кадр, lifestyle или целая серия.</p>
+      </div>
+      <div class="step">
+        <h3>Загрузите референс</h3>
+        <p>Качественное фото и одна подходящая карточка.</p>
+      </div>
+      <div class="step">
+        <h3>Скопируйте промпт</h3>
+        <p>Русская или английская версия — одной кнопкой.</p>
+      </div>
+      <div class="step">
+        <h3>Сделайте правку</h3>
+        <p>Меняйте только один параметр и сохраняйте удачное.</p>
+      </div>
+    </div>
+    <p class="steps-note">Всё, что нужно, — ChatGPT с генерацией изображений и ваше фото.</p>
+  </div>
+</section>
+
+<!-- ===== 5. До → после ===== -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">04 · Примеры</p>
+    <h2>Было → стало</h2>
+
+    <!-- TODO: заменить пустые блоки на реальные пары «исходное фото → AI-кадр».
+         Используйте только свои фото или фото с письменного согласия человека. -->
+    <div class="compare">
+      <figure>
+        <div class="beforeafter">
+          <div class="ba-half"><strong>Референс</strong><span>ваше фото</span></div>
+          <div class="ba-half"><strong>Результат</strong><span>карточка 04</span></div>
+        </div>
+        <figcaption>Портрет · карточка 04</figcaption>
+      </figure>
+      <figure>
+        <div class="beforeafter">
+          <div class="ba-half"><strong>Референс</strong><span>ваше фото</span></div>
+          <div class="ba-half"><strong>Результат</strong><span>карточка 16</span></div>
+        </div>
+        <figcaption>Деловой портрет · карточка 16</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6. Кому подходит ===== -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">05 · Аудитория</p>
+    <h2>Кому подойдёт гайд</h2>
+
+    <div class="fits">
+      <ul class="fit-list">
+        <li><b>Экспертам и самозанятым</b><span>Психологи, коучи, мастера красоты, юристы, риелторы: нужен контент для соцсетей и сайта, но не нужна фотосессия за 20 тысяч.</span></li>
+        <li><b>Блогерам и авторам контента</b><span>Регулярные кадры «про себя» и серии в одном стиле.</span></li>
+        <li><b>Малому бизнесу и продавцам</b><span>Визуал для карточек товаров и рекламы.</span></li>
+        <li><b>Любителям AI</b><span>Тем, кто уже пробовал и получил «не похоже на меня».</span></li>
+      </ul>
+
+      <aside class="notfit">
+        <h3>Не подойдёт, если…</h3>
+        <p>вы хотите, чтобы сделали «за вас». В этом случае проще заказать услугу — <a href="https://lenacreator.ru/">посмотреть работы и услуги</a>.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7. Об авторе ===== -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">06 · Автор</p>
+    <h2>Об авторе</h2>
+    <div class="author">
+      <img src="https://lenacreator.ru/assets/img/portrait-620.jpg" alt="Елена — автор LENA AI CREATOR">
+      <div>
+        <p>Меня зовут Елена. Я создаю авторские визуальные решения для людей и бизнеса: от песни с личной историей до AI-фотосессии. В каждом проекте мне важны идея, настроение и внимание к деталям. Этот гайд — моя рабочая система, которой я пользуюсь каждый день.</p>
+        <a class="more" href="https://lenacreator.ru/">Посмотреть работы →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8. Тарифы ===== -->
+<section class="section" id="tarify">
+  <div class="wrap">
+    <p class="eyebrow">07 · Тарифы</p>
+    <h2>Выберите свой формат</h2>
+
+    <div class="plans">
+      <article class="plan">
+        <h3>Гайд</h3>
+        <p class="price">990 ₽ <small>первым 10 покупателям, далее 1 490 ₽</small></p>
+        <ul>
+          <li>Закрытая интерактивная веб-версия</li>
+          <li>PDF для печати и PDF для телефона</li>
+          <li>36 промптов RU/EN</li>
+          <li>Чек-лист «10 ошибок» и шпаргалка «Формула промпта»</li>
+        </ul>
+        <!-- TODO: подставить ссылку на оплату тарифа «Гайд» -->
+        <a class="btn btn--wide" href="#" data-pay="guide">Купить гайд — 990 ₽</a>
+      </article>
+
+      <article class="plan plan--featured">
+        <span class="plan-badge">Чаще всего выбирают</span>
+        <h3>Гайд + сопровождение</h3>
+        <p class="price">2 490 ₽</p>
+        <ul>
+          <li>Всё из тарифа «Гайд»</li>
+          <li>Разбор вашего референса</li>
+          <li>Помощь с первой серией</li>
+          <li>7 дней вопросов в Telegram</li>
+          <li>Сценарий вашей первой фотосессии</li>
+        </ul>
+        <!-- TODO: подставить ссылку на оплату тарифа «Гайд + сопровождение» -->
+        <a class="btn btn--wide" href="#" data-pay="pro">Купить с сопровождением — 2 490 ₽</a>
+      </article>
+    </div>
+
+    <p class="plan-note">Доступ к полной версии гайда выдаётся после оплаты. Цены действуют до [дата].</p>
+  </div>
+</section>
+
+<!-- ===== 9. FAQ ===== -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">08 · Вопросы</p>
+    <h2>Частые вопросы</h2>
+
+    <div class="faq">
+      <details>
+        <summary>Нужно ли уметь писать промпты?</summary>
+        <p>Нет. Вы выбираете готовую карточку, копируете одну языковую версию и меняете параметры по инструкции.</p>
+      </details>
+      <details>
+        <summary>Подойдёт ли гайд, если я пользуюсь только телефоном?</summary>
+        <p>Да. Интерактивная версия открывается в мобильном браузере, а для печати и телефона есть отдельные PDF.</p>
+      </details>
+      <details>
+        <summary>Это для личного бренда или для бизнеса?</summary>
+        <p>И для того, и для другого: внутри есть деловые, lifestyle-, портретные и серийные сценарии для экспертов, авторов контента и продавцов.</p>
+      </details>
+      <details>
+        <summary>Гарантируете ли вы 100% сходство?</summary>
+        <p>Нет. AI-фотография зависит от референса и выбранного инструмента. Гайд даёт систему управления и диагностики, но не обещает абсолютное совпадение.</p>
+      </details>
+      <details>
+        <summary>Что изменится после оплаты?</summary>
+        <p>Вы получите защищённую персональную ссылку на веб-версию и файлы для скачивания. Доступ — сразу после подтверждения оплаты.</p>
+      </details>
+      <details>
+        <summary>Нужна ли подписка ChatGPT?</summary>
+        <p>Да, для генерации изображений нужен план с доступом к изображениям. Гайд работает с вашим подписочным аккаунтом.</p>
+      </details>
+      <details>
+        <summary>Что если что-то не получилось?</summary>
+        <p>В гайде есть раздел диагностики: отдельные промпты под кожу, волосы, руки, свет и негативный промпт. А в тарифе «Гайд + сопровождение» — 7 дней вопросов в Telegram и разбор вашего референса.</p>
+      </details>
+      <details>
+        <summary>Можно ли использовать кадры в коммерческих целях?</summary>
+        <p>Да, вы можете использовать созданные изображения в своём контенте. Ответственность за согласие людей на использование их фото — на вас.</p>
+      </details>
+      <details>
+        <summary>Что с персональными данными?</summary>
+        <p>Оплата проходит через защищённый сервис, данные используются только для выдачи доступа. Подробности — в политике конфиденциальности.</p>
+      </details>
+      <details>
+        <summary>Сколько времени занимает первая серия?</summary>
+        <p>Первый кадр — 10–15 минут. Серия из 3–5 кадров — один вечер.</p>
+      </details>
+      <details>
+        <summary>Чем отличаются тарифы?</summary>
+        <p>Вся информация гайда одинаковая в обоих тарифах. В «Гайд + сопровождение» дополнительно входит разбор вашего референса, помощь с первой серией, сценарий первой фотосессии и 7 дней вопросов в Telegram.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 10. Гарантия ===== -->
+<section class="section">
+  <div class="wrap">
+    <p class="eyebrow">09 · Спокойная покупка</p>
+    <h2>Гарантия и безопасность</h2>
+
+    <ul class="secure">
+      <li>Оплата через защищённый сервис, чек приходит на почту.</li>
+      <li>Персональная ссылка на гайд — только для вас.</li>
+      <li>Доступ выдаётся сразу после подтверждения оплаты.</li>
+    </ul>
+
+    <p class="disclaimer">Используйте только свои фотографии или фото людей с их согласия. Не создавайте изображения, которые могут кого-то ввести в заблуждение или навредить.</p>
+  </div>
+</section>
+
+<!-- ===== 11. Финальный CTA ===== -->
+<section class="final">
+  <div class="wrap">
+    <p class="eyebrow">10 · Начнём</p>
+    <h2>Соберите визуал, который работает на ваш образ</h2>
+    <p>LENA AI CREATOR — для тех, кто хочет не случайную картинку, а понятный процесс и серию кадров, которую можно использовать в работе и контенте.</p>
+    <!-- TODO: подставить ссылку на оплату тарифа «Гайд» -->
+    <a class="btn" href="#" data-pay="guide">Купить гайд — 990 ₽</a>
+    <p class="hero-note">Первым 10 покупателям — 990 ₽, далее 1 490 ₽. Доступ сразу после оплаты.<br>Нужна поддержка — тариф «Гайд + сопровождение», 2 490 ₽.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <p>© LENA AI CREATOR, 2026 · <a href="https://lenacreator.ru/">lenacreator.ru</a></p>
+    <div class="foot-links">
+      <a href="/oferta.html">Оферта</a>
+      <a href="/privacy.html">Политика конфиденциальности</a>
+      <a href="https://t.me/lena_creator_support_bot" target="_blank" rel="noopener">Telegram</a>
+      <a href="/cdn-cgi/l/email-protection#d4bcb1b8b8bb94b8b1bab5b7a6b1b5a0bba6faa6a1">Написать</a>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>
